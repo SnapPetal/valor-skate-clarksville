@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valor Skate &amp; Serve — Clarksville, TN</title>
+  <meta
+    name="description"
+    content="Valor Skate &amp; Serve is a skateboarding ministry serving Clarksville, Tennessee through free beginner skate camps, skatepark meetups, and community outreach."
+  />
+  <link rel="icon" type="image/png" href="/assets/images/Valor_Logo_NoSlogan.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <ul class="nav-group nav-group--left">
+        <li><a class="nav-link" href="#home">Home</a></li>
+        <li><a class="nav-link" href="#what-is-valor">What Is Valor</a></li>
+        <li><a class="nav-link" href="#core-values">Core Values</a></li>
+      </ul>
+
+      <a class="nav-logo" href="#home" aria-label="Valor Skate and Serve Home">
+        <img src="/assets/images/Valor_Logo_NoSlogan.png" alt="Valor Skate and Serve" />
+      </a>
+
+      <ul class="nav-group nav-group--right">
+        <li><a class="nav-link" href="#clarksville">Clarksville</a></li>
+        <li><a class="nav-link" href="#join">Get Involved</a></li>
+        <li><a class="nav-link" href="#join">Connect</a></li>
+      </ul>
+
+      <button
+        class="nav-mobile-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        onclick="const m=document.getElementById('mobile-menu');const open=m.classList.toggle('is-open');this.setAttribute('aria-expanded',open);"
+      >
+        MENU
+      </button>
+    </div>
+
+    <nav id="mobile-menu" class="mobile-drawer" aria-label="Mobile Navigation">
+      <ul>
+        <li><a class="nav-link" href="#home" onclick="document.getElementById('mobile-menu').classList.remove('is-open')">Home</a></li>
+        <li><a class="nav-link" href="#what-is-valor" onclick="document.getElementById('mobile-menu').classList.remove('is-open')">What Is Valor</a></li>
+        <li><a class="nav-link" href="#core-values" onclick="document.getElementById('mobile-menu').classList.remove('is-open')">Core Values</a></li>
+        <li><a class="nav-link" href="#clarksville" onclick="document.getElementById('mobile-menu').classList.remove('is-open')">Clarksville Launch</a></li>
+        <li><a class="nav-link" href="#join" onclick="document.getElementById('mobile-menu').classList.remove('is-open')">Get Involved</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="home">
+    <!-- Hero Showcase (Faithful to original Valor mockup, modernized for Clarksville) -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-showcase">
+          <div class="hero-image-wrap">
+            <div class="hero-location-pill">
+              <span class="hero-location-dot" aria-hidden="true"></span>
+              Starting Fresh in Clarksville, TN
+            </div>
+            <img
+              src="/assets/images/intro.png"
+              alt="We Are Valor — youth skaters and instructors smiling together at the skatepark"
+            />
+          </div>
+
+          <div class="hero-mission-box">
+            <span class="hero-mission-eyebrow">Clarksville, Tennessee</span>
+            <p>
+              To serve communities through outreach activities while sharing the love freely given
+              to us by God. Born at the skateparks of Central Texas—now launching a brand-new
+              chapter in Clarksville.
+            </p>
+            <div class="hero-mission-actions">
+              <a class="btn btn--yellow" href="#join">Let's Skate</a>
+              <a class="btn btn--dark" href="#what-is-valor">Our Mission</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What Is Valor? -->
+    <section id="what-is-valor" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Mission &amp; Story</span>
+          <h1 class="section-title">What Is Valor?</h1>
+        </div>
+
+        <div class="definition-card">
+          <p class="definition-term">
+            VALOR <em>(noun)</em> — great courage in the face of danger, especially in battle.
+          </p>
+          <p class="definition-sub">We overcome battles every day.</p>
+        </div>
+
+        <div class="about-body">
+          <p>
+            Valor Skate &amp; Serve started in Central Texas with a simple conviction: meet people
+            where they already are, put boards under beginners' feet, keep the drinks and snacks
+            free, and share the love of Jesus through genuine friendship and service.
+          </p>
+          <p>
+            Now our family is planting fresh roots in <strong>Clarksville, Tennessee</strong>—ready
+            to build a welcoming skate community where kids, teens, and families can learn, grow in
+            confidence, serve our city, and encounter real hope.
+          </p>
+
+          <div id="story-container">
+            <button
+              class="btn btn--yellow"
+              type="button"
+              hx-get="/partials/story-texas-to-clarksville.html"
+              hx-target="#story-container"
+              hx-swap="innerHTML"
+            >
+              Read Our Story
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Values (Pattern-Framed Card with HTMX Interactive Spotlight) -->
+    <section id="core-values" class="values-band pattern-frame">
+      <div class="container">
+        <div class="values-card">
+          <div class="section-header" style="margin-bottom: 1rem;">
+            <span class="section-kicker">What Drives Us</span>
+            <h2 class="section-title">Core Values</h2>
+            <p class="section-subtitle">
+              Tap any value below to see how we live it out at the skatepark and across Clarksville.
+            </p>
+          </div>
+
+          <div class="values-grid" role="tablist" aria-label="Valor Core Values">
+            <!-- Confidence -->
+            <button
+              type="button"
+              class="value-item is-active"
+              role="tab"
+              aria-selected="true"
+              hx-get="/partials/value-confidence.html"
+              hx-target="#value-spotlight"
+              hx-swap="innerHTML"
+              onclick="setActiveItem(this, '.value-item')"
+            >
+              <span class="value-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>
+              <h3>Confidence</h3>
+              <p>
+                Every trick starts with getting back up after a slam. We coach beginners with
+                patience so kids discover courage on and off the board.
+              </p>
+              <span class="value-tap-hint">Explore Confidence &rarr;</span>
+            </button>
+
+            <!-- Faith -->
+            <button
+              type="button"
+              class="value-item"
+              role="tab"
+              aria-selected="false"
+              hx-get="/partials/value-faith.html"
+              hx-target="#value-spotlight"
+              hx-swap="innerHTML"
+              onclick="setActiveItem(this, '.value-item')"
+            >
+              <span class="value-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v18" />
+                  <path d="M7 8h10" />
+                </svg>
+              </span>
+              <h3>Faith</h3>
+              <p>
+                We share the love freely given to us by God—through open conversations, prayer, and
+                showing up consistently with grace and truth.
+              </p>
+              <span class="value-tap-hint">Explore Faith &rarr;</span>
+            </button>
+
+            <!-- Community -->
+            <button
+              type="button"
+              class="value-item"
+              role="tab"
+              aria-selected="false"
+              hx-get="/partials/value-community.html"
+              hx-target="#value-spotlight"
+              hx-swap="innerHTML"
+              onclick="setActiveItem(this, '.value-item')"
+            >
+              <span class="value-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </span>
+              <h3>Community</h3>
+              <p>
+                Skateparks bring every walk of life together. We serve alongside local families,
+                churches, and fellow skaters to care for our city.
+              </p>
+              <span class="value-tap-hint">Explore Community &rarr;</span>
+            </button>
+          </div>
+
+          <!-- HTMX-swapped spotlight panel (default loaded inline) -->
+          <div id="value-spotlight" class="value-spotlight" aria-live="polite">
+            <div class="value-spotlight-header">
+              <h4 class="value-spotlight-title">Confidence: Courage for Every Battle</h4>
+              <span class="value-spotlight-badge">Core Value 01</span>
+            </div>
+            <p>
+              Learning to skate takes grit. Whether a kid is standing on a board for the very first
+              time at a free beginner camp or pushing past fear on a new ramp, we celebrate effort,
+              provide proper safety gear and encouragement, and remind every skater that they are
+              capable and valued.
+            </p>
+            <p class="value-spotlight-scripture">
+              &ldquo;But you, Lord, are a shield around me, my glory, the One who lifts my head
+              high.&rdquo; &mdash; Psalm 3:3
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bringing Valor to Clarksville (HTMX Tabs) -->
+    <section id="clarksville" class="section pillars-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Starting New in Tennessee</span>
+          <h2 class="section-title">What We're Building in Clarksville</h2>
+          <p class="section-subtitle">
+            Everything we learned in Texas—free camps, weekly meetups, service projects, and our
+            long-term dream—reimagined for Clarksville skaters and families.
+          </p>
+        </div>
+
+        <div class="htmx-tabs" role="tablist" aria-label="Clarksville Ministry Programs">
+          <button
+            type="button"
+            class="htmx-tab is-active"
+            hx-get="/partials/pillar-camps.html"
+            hx-target="#pillar-panel"
+            hx-swap="innerHTML"
+            onclick="setActiveItem(this, '.htmx-tab')"
+          >
+            Free Skate Camps
+          </button>
+          <button
+            type="button"
+            class="htmx-tab"
+            hx-get="/partials/pillar-meetups.html"
+            hx-target="#pillar-panel"
+            hx-swap="innerHTML"
+            onclick="setActiveItem(this, '.htmx-tab')"
+          >
+            Weekly Meetups
+          </button>
+          <button
+            type="button"
+            class="htmx-tab"
+            hx-get="/partials/pillar-serve.html"
+            hx-target="#pillar-panel"
+            hx-swap="innerHTML"
+            onclick="setActiveItem(this, '.htmx-tab')"
+          >
+            Serve &amp; Cleanups
+          </button>
+          <button
+            type="button"
+            class="htmx-tab"
+            hx-get="/partials/pillar-vision.html"
+            hx-target="#pillar-panel"
+            hx-swap="innerHTML"
+            onclick="setActiveItem(this, '.htmx-tab')"
+          >
+            The Indoor Vision
+          </button>
+        </div>
+
+        <div id="pillar-panel" class="pillar-panel" aria-live="polite">
+          <div class="pillar-panel-grid">
+            <div>
+              <h3>Free Beginner Skateboarding Camps</h3>
+              <p>
+                No kid should sit on the sidelines because of cost. Just like our free spring and
+                summer camps in Central Texas, we're launching beginner-friendly skate camps in
+                Clarksville where kids learn balance, pushing, turning, and skatepark etiquette in a
+                safe, encouraging environment.
+              </p>
+              <ul class="pillar-checklist">
+                <li>
+                  <span class="pillar-check">&#10003;</span>
+                  <span>100% free instruction for beginner skaters &amp; families</span>
+                </li>
+                <li>
+                  <span class="pillar-check">&#10003;</span>
+                  <span>Loaner boards, helmets, and gear support as available</span>
+                </li>
+                <li>
+                  <span class="pillar-check">&#10003;</span>
+                  <span>Free drinks and snacks provided at every single event</span>
+                </li>
+              </ul>
+            </div>
+            <div class="pillar-highlight-card">
+              <h4>Clarksville Launch Status</h4>
+              <p>
+                We are currently scouting local parks, gathering volunteers, and setting our first
+                Clarksville camp dates. Drop your email below to get first notice when registration
+                opens!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Join the Launch / Connect -->
+    <section id="join" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Be Part of Day One</span>
+          <h2 class="section-title">Want to Join the Fun?</h2>
+          <p class="section-subtitle">
+            Whether you want to skate, coach beginners, donate gear or snacks, or partner with us
+            as a local church or business in Clarksville, we'd love to meet you.
+          </p>
+        </div>
+
+        <div class="join-grid">
+          <div>
+            <h3 style="font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 0.06em; margin-top: 0;">
+              How You Can Help Launch Valor Clarksville
+            </h3>
+            <div class="needs-list">
+              <div class="need-card">
+                <div>
+                  <h4>Volunteers &amp; Skate Coaches</h4>
+                  <p>
+                    Setup/cleanup crews, beginner skate instructors, hospitality hosts, and local
+                    service project teammates.
+                  </p>
+                </div>
+              </div>
+              <div class="need-card">
+                <div>
+                  <h4>Skate Gear &amp; Refreshments</h4>
+                  <p>
+                    Decks, trucks, wheels, helmets, water, Gatorade, and snacks so every activity
+                    stays completely free for families.
+                  </p>
+                </div>
+              </div>
+              <div class="need-card">
+                <div>
+                  <h4>Churches, Sponsors &amp; Prayer</h4>
+                  <p>
+                    Partner with us to reach Clarksville youth, host community skate days, and pray
+                    for the skaters we meet each week.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="connect-card">
+            <h3>Count Me In</h3>
+            <p>
+              Sign up for Clarksville launch updates, volunteer info, or send us a note.
+            </p>
+            <div id="connect-form-wrap">
+              <form
+                class="form-grid"
+                hx-post="/api/connect"
+                hx-target="#connect-form-wrap"
+                hx-swap="innerHTML"
+              >
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="name">Your Name</label>
+                    <input id="name" name="name" type="text" required placeholder="Alex Rivera" />
+                  </div>
+                  <div class="form-field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" required placeholder="you@example.com" />
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="interest">How would you like to connect?</label>
+                  <select id="interest" name="interest">
+                    <option value="Skater / Parent">Skater or Parent (notify me about events &amp; camps)</option>
+                    <option value="Volunteer / Instructor">Volunteer or Skate Instructor</option>
+                    <option value="Gear / Snack Donor">Donate Skate Gear, Drinks, or Snacks</option>
+                    <option value="Church / Local Partner">Local Church or Business Partner</option>
+                    <option value="Prayer / General">Prayer Request or General Question</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="message">Message (Optional)</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="3"
+                    placeholder="Tell us a bit about yourself, your favorite local park, or how you'd like to help..."
+                  ></textarea>
+                </div>
+
+                <button class="btn btn--yellow" type="submit" style="width: 100%;">
+                  Let's Skate!
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sky-Blue Brand Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <img
+        class="footer-logo"
+        src="/assets/images/Valor_Logo.png"
+        alt="Valor Skate and Serve"
+      />
+      <p class="footer-tagline">Clarksville, Tennessee &bull; Skate &bull; Serve &bull; Share Love</p>
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#what-is-valor">What Is Valor</a></li>
+        <li><a href="#core-values">Core Values</a></li>
+        <li><a href="#clarksville">Clarksville</a></li>
+        <li><a href="#join">Get Involved</a></li>
+      </ul>
+      <p class="footer-copy">
+        &copy; 2026 Valor Skate &amp; Serve &mdash; Valor Outreach Ministries.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function setActiveItem(clickedEl, selector) {
+      document.querySelectorAll(selector).forEach((el) => {
+        el.classList.remove("is-active");
+        if (el.hasAttribute("aria-selected")) {
+          el.setAttribute("aria-selected", "false");
+        }
+      });
+      clickedEl.classList.add("is-active");
+      if (clickedEl.hasAttribute("aria-selected")) {
+        clickedEl.setAttribute("aria-selected", "true");
+      }
+    }
+  </script>
+</body>
+</html>
