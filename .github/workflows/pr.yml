@@ -1,0 +1,55 @@
+name: PR Check & Preview
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  validate:
+    name: Validate Site & Worker
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check Worker JS syntax
+        run: node --check src/index.js
+
+      - name: Verify HTMX partials and static assets exist
+        run: |
+          node -e '
+            const fs = require("fs");
+            const html = fs.readFileSync("public/index.html", "utf8");
+            const refs = [...html.matchAll(/(?:hx-get|src|href)="(\/(?:partials|assets|css)\/[^"]+)"/g)].map(m => m[1]);
+            const missing = refs.filter(r => !fs.existsSync("public" + r));
+            if (missing.length) {
+              console.error("Missing referenced files:", missing);
+              process.exit(1);
+            }
+            console.log("Verified", refs.length, "asset & HTMX partial references.");
+          '
+
+  preview:
+    name: Cloudflare Workers Preview
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Upload Worker Preview Version
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: versions upload --preview-alias pr-${{ github.event.pull_request.number }}
