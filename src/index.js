@@ -35,51 +35,57 @@ export default {
             .run();
         }
 
-        // 2. Send email notification via Cloudflare Email Service -> forwarded to Gmail
+        // 2. Send email notifications via Cloudflare Email Service -> Thon & Wendy's Gmail
+        const recipients = (env.EMAIL_TO || "thon.becker@gmail.com,wcbecker16@gmail.com")
+          .split(",")
+          .map((r) => r.trim())
+          .filter(Boolean);
         let emailSent = false;
         let emailError = null;
-        if (env.EMAIL && env.EMAIL_FROM && env.EMAIL_TO) {
+        if (env.EMAIL && env.EMAIL_FROM && recipients.length > 0) {
           try {
             const safeName = escapeHtml(name);
             const safeEmail = escapeHtml(email);
             const safeInterest = escapeHtml(interest);
             const safeMessage = escapeHtml(message || "(No message provided)");
 
-            await env.EMAIL.send({
-              to: env.EMAIL_TO,
-              from: {
-                email: env.EMAIL_FROM,
-                name: "Valor Skate & Serve",
-              },
-              ...(email ? { replyTo: { email, name } } : {}),
-              subject: `[Valor Clarksville] New Connect: ${name} (${interest})`,
-              text: [
-                "New Valor Skate & Serve — Clarksville submission:",
-                "",
-                `Name: ${name}`,
-                `Email: ${email || "(not provided)"}`,
-                `Interest: ${interest}`,
-                `Message: ${message || "(none)"}`,
-                `Submitted: ${createdAt}`,
-              ].join("\n"),
-              html: `
-                <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 560px; color: #121316;">
-                  <div style="background: #121316; color: #fce600; padding: 14px 20px; font-weight: 700; letter-spacing: 0.12em;">
-                    VALOR SKATE &amp; SERVE &mdash; CLARKSVILLE
+            for (const recipient of recipients) {
+              await env.EMAIL.send({
+                to: recipient,
+                from: {
+                  email: env.EMAIL_FROM,
+                  name: "Valor Skate & Serve",
+                },
+                ...(email ? { replyTo: { email, name } } : {}),
+                subject: `[Valor Clarksville] New Connect: ${name} (${interest})`,
+                text: [
+                  "New Valor Skate & Serve — Clarksville submission:",
+                  "",
+                  `Name: ${name}`,
+                  `Email: ${email || "(not provided)"}`,
+                  `Interest: ${interest}`,
+                  `Message: ${message || "(none)"}`,
+                  `Submitted: ${createdAt}`,
+                ].join("\n"),
+                html: `
+                  <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 560px; color: #121316;">
+                    <div style="background: #121316; color: #fce600; padding: 14px 20px; font-weight: 700; letter-spacing: 0.12em;">
+                      VALOR SKATE &amp; SERVE &mdash; CLARKSVILLE
+                    </div>
+                    <div style="padding: 20px; border: 1px solid #e5e8ef; border-top: none;">
+                      <h2 style="margin-top: 0;">New Website Connection</h2>
+                      <p><strong>Name:</strong> ${safeName}</p>
+                      <p><strong>Email:</strong> ${safeEmail || "(not provided)"}</p>
+                      <p><strong>Interest:</strong> ${safeInterest}</p>
+                      <p><strong>Message:</strong><br/>${safeMessage.replace(/\n/g, "<br/>")}</p>
+                      <p style="font-size: 12px; color: #5a606d; margin-top: 20px;">
+                        Saved to Cloudflare D1 at ${createdAt}. Reply directly to this email to respond to ${safeName}.
+                      </p>
+                    </div>
                   </div>
-                  <div style="padding: 20px; border: 1px solid #e5e8ef; border-top: none;">
-                    <h2 style="margin-top: 0;">New Website Connection</h2>
-                    <p><strong>Name:</strong> ${safeName}</p>
-                    <p><strong>Email:</strong> ${safeEmail || "(not provided)"}</p>
-                    <p><strong>Interest:</strong> ${safeInterest}</p>
-                    <p><strong>Message:</strong><br/>${safeMessage.replace(/\n/g, "<br/>")}</p>
-                    <p style="font-size: 12px; color: #5a606d; margin-top: 20px;">
-                      Saved to Cloudflare D1 at ${createdAt}. Reply directly to this email to respond to ${safeName}.
-                    </p>
-                  </div>
-                </div>
-              `,
-            });
+                `,
+              });
+            }
             emailSent = true;
           } catch (err) {
             emailError = String(err);
@@ -137,5 +143,24 @@ export default {
     }
 
     return env.ASSETS.fetch(request);
+  },
+
+  async email(message, env) {
+    const recipients = (env.EMAIL_TO || "thon.becker@gmail.com,wcbecker16@gmail.com")
+      .split(",")
+      .map((r) => r.trim())
+      .filter(Boolean);
+
+    console.log(
+      JSON.stringify({
+        event: "inbound_email_forward",
+        from: message.from,
+        to: message.to,
+        subject: message.headers.get("subject") || "(no subject)",
+        recipients,
+      })
+    );
+
+    await Promise.all(recipients.map((rcpt) => message.forward(rcpt)));
   },
 };
