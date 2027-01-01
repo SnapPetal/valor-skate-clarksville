@@ -11,12 +11,8 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Redirect www.valorskate.org and old workers.dev prod URL -> valorskate.org
-    // (Leaves PR preview aliases like pr-*-valor-skate-clarksville.thon-becker.workers.dev intact)
-    if (
-      url.hostname === "www.valorskate.org" ||
-      url.hostname === "valor-skate-clarksville.thon-becker.workers.dev"
-    ) {
+    // Redirect www.valorskate.org -> valorskate.org
+    if (url.hostname === "www.valorskate.org") {
       url.hostname = "valorskate.org";
       return Response.redirect(url.toString(), 301);
     }
