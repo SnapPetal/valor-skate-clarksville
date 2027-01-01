@@ -563,9 +563,10 @@
         <li><a href="#join">Get Involved</a></li>
       </ul>
       <p class="footer-copy">
-        &copy; 2026 Valor Skate &amp; Serve &mdash; Valor Outreach Ministries.
+        &copy; <span data-current-year>2027</span> Valor Skate &amp; Serve &mdash; Valor Outreach Ministries.
       </p>
     </div>
   </footer>
+  <script>document.querySelectorAll("[data-current-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });</script>
 </body>
 </html>
