@@ -4,6 +4,16 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-31",
   "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "valorskate.org",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.valorskate.org",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS"
@@ -22,7 +32,7 @@
     }
   ],
   "vars": {
-    "EMAIL_FROM": "valor@thonbecker.biz",
+    "EMAIL_FROM": "connect@valorskate.org",
     "EMAIL_TO": "thon.becker@gmail.com"
   },
   "observability": {
