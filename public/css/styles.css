@@ -203,15 +203,14 @@ a {
   letter-spacing: 0.08em;
 }
 
+[x-cloak] {
+  display: none !important;
+}
+
 .mobile-drawer {
-  display: none;
   border-top: 1px solid var(--valor-border);
   background: #ffffff;
   padding: 1rem 1.5rem 1.5rem;
-}
-
-.mobile-drawer.is-open {
-  display: block;
 }
 
 .mobile-drawer ul {
@@ -1065,7 +1064,42 @@ section[id] {
   opacity: 0.78;
 }
 
-/* ---------- HTMX Indicator & Animations ---------- */
+/* ---------- HTMX Indicator, Form States & Smooth Swaps ---------- */
+.is-hidden {
+  display: none !important;
+}
+
+.form-error {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  background: #fff1f2;
+  border: 1.5px solid #fda4af;
+  color: #9f1239;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.btn[disabled] {
+  opacity: 0.72;
+  cursor: wait;
+  transform: none;
+}
+
+.btn-spinner {
+  display: none;
+}
+
+.htmx-request .btn-label {
+  display: none;
+}
+
+.htmx-request .btn-spinner,
+.htmx-request.btn-spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
 .htmx-indicator {
   opacity: 0;
   transition: opacity 0.2s ease;
@@ -1074,6 +1108,21 @@ section[id] {
 .htmx-request .htmx-indicator,
 .htmx-request.htmx-indicator {
   opacity: 1;
+}
+
+#story-container,
+#value-spotlight,
+#pillar-panel,
+#connect-form-wrap {
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+#story-container.htmx-swapping,
+#value-spotlight.htmx-swapping,
+#pillar-panel.htmx-swapping,
+#connect-form-wrap.htmx-swapping {
+  opacity: 0;
+  transform: translateY(4px);
 }
 
 @keyframes fadeSlideIn {

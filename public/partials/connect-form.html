@@ -1,0 +1,52 @@
+<form
+  class="form-grid"
+  x-data="{ interest: 'Skater / Parent', errorMsg: '' }"
+  @select-interest.window="interest = $event.detail; $nextTick(() => { $refs.nameInput.focus(); $refs.nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' }); })"
+  hx-post="/api/connect"
+  hx-target="#connect-form-wrap"
+  hx-swap="innerHTML swap:120ms"
+  hx-disabled-elt="find button[type='submit']"
+  hx-indicator="#connect-spinner"
+  hx-on::before-request="document.getElementById('connect-error')?.classList.add('is-hidden')"
+  hx-on::send-error="const e=document.getElementById('connect-error');if(e){e.textContent='Looks like your connection dropped. Please check your signal and try again.';e.classList.remove('is-hidden');}"
+  hx-on::response-error="const e=document.getElementById('connect-error');if(e){e.textContent='Something went wrong sending your note. Please try again or email connect@valorskate.org.';e.classList.remove('is-hidden');}"
+>
+  <div id="connect-error" class="form-error is-hidden" role="alert"></div>
+
+  <div class="form-row">
+    <div class="form-field">
+      <label for="name">Your Name</label>
+      <input id="name" name="name" x-ref="nameInput" type="text" required placeholder="Alex Rivera" />
+    </div>
+    <div class="form-field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required placeholder="you@example.com" />
+    </div>
+  </div>
+
+  <div class="form-field">
+    <label for="interest">How would you like to connect?</label>
+    <select id="interest" name="interest" x-model="interest">
+      <option value="Skater / Parent">Skater or Parent (notify me about events &amp; camps)</option>
+      <option value="Volunteer / Instructor">Volunteer or Skate Instructor</option>
+      <option value="Skate Gear Donor">Donate Skateboards, Helmets, or Gear</option>
+      <option value="Church / Local Partner">Local Church or Business Partner</option>
+      <option value="Prayer / General">Prayer Request or General Question</option>
+    </select>
+  </div>
+
+  <div class="form-field">
+    <label for="message">Message (Optional)</label>
+    <textarea
+      id="message"
+      name="message"
+      rows="3"
+      placeholder="Tell us a bit about yourself, your favorite local park, or how you'd like to help..."
+    ></textarea>
+  </div>
+
+  <button class="btn btn--yellow" type="submit" style="width: 100%;">
+    <span class="btn-label">Let's Skate!</span>
+    <span id="connect-spinner" class="htmx-indicator btn-spinner" aria-hidden="true">Sending&hellip;</span>
+  </button>
+</form>

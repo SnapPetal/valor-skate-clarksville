@@ -120,7 +120,9 @@ export default {
   <button
     type="button"
     class="btn btn--outline"
-    onclick="window.location.reload()"
+    hx-get="/partials/connect-form.html"
+    hx-target="#connect-form-wrap"
+    hx-swap="innerHTML swap:120ms"
   >
     Send Another Note
   </button>

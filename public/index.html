@@ -33,10 +33,16 @@
   />
   <link rel="stylesheet" href="/css/styles.css" />
   <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+  <script src="https://unpkg.com/alpinejs@3.14.8/dist/cdn.min.js" defer></script>
 </head>
 <body>
-  <!-- Sticky Navigation -->
-  <header class="site-header">
+  <!-- Sticky Navigation (Alpine.js mobile drawer) -->
+  <header
+    class="site-header"
+    x-data="{ menuOpen: false }"
+    @keydown.escape.window="menuOpen = false"
+    @click.outside="menuOpen = false"
+  >
     <div class="container nav-bar">
       <ul class="nav-group nav-group--left">
         <li><a class="nav-link" href="#home">Home</a></li>
@@ -57,22 +63,30 @@
       <button
         class="nav-mobile-toggle"
         type="button"
-        aria-expanded="false"
+        :aria-expanded="menuOpen.toString()"
         aria-controls="mobile-menu"
-        onclick="const m=document.getElementById('mobile-menu');const open=m.classList.toggle('is-open');this.setAttribute('aria-expanded',open);"
+        @click="menuOpen = !menuOpen"
+        x-text="menuOpen ? 'CLOSE' : 'MENU'"
       >
         MENU
       </button>
     </div>
 
-    <nav id="mobile-menu" class="mobile-drawer" aria-label="Mobile Navigation">
+    <nav
+      id="mobile-menu"
+      class="mobile-drawer"
+      aria-label="Mobile Navigation"
+      x-show="menuOpen"
+      x-transition.opacity.duration.180ms
+      x-cloak
+    >
       <ul>
-        <li><a class="nav-link" href="#home" onclick="document.getElementById('mobile-menu').classList.remove('is-open')">Home</a></li>
-        <li><a class="nav-link" href="#what-is-valor" onclick="document.getElementById('mobile-menu').classList.remove('is-open')">What Is Valor</a></li>
-        <li><a class="nav-link" href="#core-values" onclick="document.getElementById('mobile-menu').classList.remove('is-open')">Core Values</a></li>
-        <li><a class="nav-link" href="#clarksville" onclick="document.getElementById('mobile-menu').classList.remove('is-open')">Clarksville Launch</a></li>
-        <li><a class="nav-link" href="#support" onclick="document.getElementById('mobile-menu').classList.remove('is-open')">Support</a></li>
-        <li><a class="nav-link" href="#join" onclick="document.getElementById('mobile-menu').classList.remove('is-open')">Connect</a></li>
+        <li><a class="nav-link" href="#home" @click="menuOpen = false">Home</a></li>
+        <li><a class="nav-link" href="#what-is-valor" @click="menuOpen = false">What Is Valor</a></li>
+        <li><a class="nav-link" href="#core-values" @click="menuOpen = false">Core Values</a></li>
+        <li><a class="nav-link" href="#clarksville" @click="menuOpen = false">Clarksville Launch</a></li>
+        <li><a class="nav-link" href="#support" @click="menuOpen = false">Support</a></li>
+        <li><a class="nav-link" href="#join" @click="menuOpen = false">Connect</a></li>
       </ul>
     </nav>
   </header>
@@ -174,7 +188,7 @@
               type="button"
               hx-get="/partials/story-texas-to-clarksville.html"
               hx-target="#story-container"
-              hx-swap="innerHTML"
+              hx-swap="innerHTML swap:120ms"
             >
               Read Our Story
             </button>
@@ -196,17 +210,23 @@
             </p>
           </div>
 
-          <div class="values-grid" role="tablist" aria-label="Valor Core Values">
+          <div
+            class="values-grid"
+            role="tablist"
+            aria-label="Valor Core Values"
+            x-data="{ activeValue: 'confidence' }"
+          >
             <!-- Confidence -->
             <button
               type="button"
               class="value-item is-active"
               role="tab"
-              aria-selected="true"
+              :class="{ 'is-active': activeValue === 'confidence' }"
+              :aria-selected="(activeValue === 'confidence').toString()"
+              @click="activeValue = 'confidence'"
               hx-get="/partials/value-confidence.html"
               hx-target="#value-spotlight"
-              hx-swap="innerHTML"
-              onclick="setActiveItem(this, '.value-item')"
+              hx-swap="innerHTML swap:120ms"
             >
               <span class="value-circle" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -227,11 +247,12 @@
               type="button"
               class="value-item"
               role="tab"
-              aria-selected="false"
+              :class="{ 'is-active': activeValue === 'faith' }"
+              :aria-selected="(activeValue === 'faith').toString()"
+              @click="activeValue = 'faith'"
               hx-get="/partials/value-faith.html"
               hx-target="#value-spotlight"
-              hx-swap="innerHTML"
-              onclick="setActiveItem(this, '.value-item')"
+              hx-swap="innerHTML swap:120ms"
             >
               <span class="value-circle" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -252,11 +273,12 @@
               type="button"
               class="value-item"
               role="tab"
-              aria-selected="false"
+              :class="{ 'is-active': activeValue === 'community' }"
+              :aria-selected="(activeValue === 'community').toString()"
+              @click="activeValue = 'community'"
               hx-get="/partials/value-community.html"
               hx-target="#value-spotlight"
-              hx-swap="innerHTML"
-              onclick="setActiveItem(this, '.value-item')"
+              hx-swap="innerHTML swap:120ms"
             >
               <span class="value-circle" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -309,44 +331,53 @@
           </p>
         </div>
 
-        <div class="htmx-tabs" role="tablist" aria-label="Clarksville Ministry Programs">
+        <div
+          class="htmx-tabs"
+          role="tablist"
+          aria-label="Clarksville Ministry Programs"
+          x-data="{ activeTab: 'camps' }"
+        >
           <button
             type="button"
             class="htmx-tab is-active"
+            :class="{ 'is-active': activeTab === 'camps' }"
+            @click="activeTab = 'camps'"
             hx-get="/partials/pillar-camps.html"
             hx-target="#pillar-panel"
-            hx-swap="innerHTML"
-            onclick="setActiveItem(this, '.htmx-tab')"
+            hx-swap="innerHTML swap:120ms"
           >
             Free Skate Camps
           </button>
           <button
             type="button"
             class="htmx-tab"
+            :class="{ 'is-active': activeTab === 'meetups' }"
+            @click="activeTab = 'meetups'"
             hx-get="/partials/pillar-meetups.html"
             hx-target="#pillar-panel"
-            hx-swap="innerHTML"
-            onclick="setActiveItem(this, '.htmx-tab')"
+            hx-swap="innerHTML swap:120ms"
           >
             Meetups
           </button>
           <button
             type="button"
             class="htmx-tab"
+            :class="{ 'is-active': activeTab === 'serve' }"
+            @click="activeTab = 'serve'"
             hx-get="/partials/pillar-serve.html"
             hx-target="#pillar-panel"
-            hx-swap="innerHTML"
-            onclick="setActiveItem(this, '.htmx-tab')"
+            hx-swap="innerHTML swap:120ms"
           >
             Serve &amp; Cleanups
           </button>
           <button
             type="button"
             class="htmx-tab"
+            :class="{ 'is-active': activeTab === 'vision' }"
+            @click="activeTab = 'vision'"
             hx-get="/partials/pillar-vision.html"
             hx-target="#pillar-panel"
-            hx-swap="innerHTML"
-            onclick="setActiveItem(this, '.htmx-tab')"
+            hx-swap="innerHTML swap:120ms"
           >
             The Indoor Vision
           </button>
@@ -436,11 +467,11 @@
                 </div>
               </div>
             </div>
-            <div style="margin-top: 1.35rem;">
+            <div style="margin-top: 1.35rem;" x-data>
               <button
                 type="button"
                 class="btn btn--outline"
-                onclick="const sel=document.getElementById('interest');if(sel){sel.value='Skate Gear Donor';}const n=document.getElementById('name');if(n){n.focus();n.scrollIntoView({behavior:'smooth',block:'center'});}"
+                @click="$dispatch('select-interest', 'Skate Gear Donor')"
               >
                 Offer Gear or Sponsorship &rarr;
               </button>
@@ -455,14 +486,23 @@
             <div id="connect-form-wrap">
               <form
                 class="form-grid"
+                x-data="{ interest: 'Skater / Parent' }"
+                @select-interest.window="interest = $event.detail; $nextTick(() => { $refs.nameInput.focus(); $refs.nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' }); })"
                 hx-post="/api/connect"
                 hx-target="#connect-form-wrap"
-                hx-swap="innerHTML"
+                hx-swap="innerHTML swap:120ms"
+                hx-disabled-elt="find button[type='submit']"
+                hx-indicator="#connect-spinner"
+                hx-on::before-request="document.getElementById('connect-error')?.classList.add('is-hidden')"
+                hx-on::send-error="const e=document.getElementById('connect-error');if(e){e.textContent='Looks like your connection dropped. Please check your signal and try again.';e.classList.remove('is-hidden');}"
+                hx-on::response-error="const e=document.getElementById('connect-error');if(e){e.textContent='Something went wrong sending your note. Please try again or email connect@valorskate.org.';e.classList.remove('is-hidden');}"
               >
+                <div id="connect-error" class="form-error is-hidden" role="alert"></div>
+
                 <div class="form-row">
                   <div class="form-field">
                     <label for="name">Your Name</label>
-                    <input id="name" name="name" type="text" required placeholder="Alex Rivera" />
+                    <input id="name" name="name" x-ref="nameInput" type="text" required placeholder="Alex Rivera" />
                   </div>
                   <div class="form-field">
                     <label for="email">Email</label>
@@ -472,7 +512,7 @@
 
                 <div class="form-field">
                   <label for="interest">How would you like to connect?</label>
-                  <select id="interest" name="interest">
+                  <select id="interest" name="interest" x-model="interest">
                     <option value="Skater / Parent">Skater or Parent (notify me about events &amp; camps)</option>
                     <option value="Volunteer / Instructor">Volunteer or Skate Instructor</option>
                     <option value="Skate Gear Donor">Donate Skateboards, Helmets, or Gear</option>
@@ -492,7 +532,8 @@
                 </div>
 
                 <button class="btn btn--yellow" type="submit" style="width: 100%;">
-                  Let's Skate!
+                  <span class="btn-label">Let's Skate!</span>
+                  <span id="connect-spinner" class="htmx-indicator btn-spinner" aria-hidden="true">Sending&hellip;</span>
                 </button>
               </form>
             </div>
@@ -526,20 +567,5 @@
       </p>
     </div>
   </footer>
-
-  <script>
-    function setActiveItem(clickedEl, selector) {
-      document.querySelectorAll(selector).forEach((el) => {
-        el.classList.remove("is-active");
-        if (el.hasAttribute("aria-selected")) {
-          el.setAttribute("aria-selected", "false");
-        }
-      });
-      clickedEl.classList.add("is-active");
-      if (clickedEl.hasAttribute("aria-selected")) {
-        clickedEl.setAttribute("aria-selected", "true");
-      }
-    }
-  </script>
 </body>
 </html>
