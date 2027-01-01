@@ -604,23 +604,25 @@ section[id] {
   color: var(--valor-ink);
 }
 
-/* ---------- Core Values (Pattern-Framed Card) ---------- */
-.values-band {
-  padding: 4.5rem 0;
+/* ---------- Core Values (Contained Pattern-Framed Card) ---------- */
+.values-frame {
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-lg);
 }
 
 .values-card {
   background: #ffffff;
   border-radius: var(--radius-md);
-  padding: 4rem 3rem;
-  box-shadow: var(--shadow-lg);
+  padding: 3.25rem 2.75rem;
+  box-shadow: 0 18px 42px rgba(18, 19, 22, 0.14);
 }
 
 .values-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2.25rem;
-  margin-top: 2.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
 }
 
 .value-item {
@@ -628,46 +630,50 @@ section[id] {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 1.75rem 1.25rem;
+  padding: 1.75rem 1.35rem;
   border-radius: var(--radius-md);
-  border: 2px solid transparent;
-  background: transparent;
+  border: 2px solid var(--valor-border);
+  background: #ffffff;
   cursor: pointer;
   transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
   font-family: inherit;
   color: inherit;
 }
 
-.value-item:hover,
-.value-item.is-active {
-  background: var(--valor-surface);
+.value-item:hover {
   border-color: var(--valor-blue);
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   box-shadow: var(--shadow-sm);
 }
 
+.value-item.is-active {
+  background: var(--valor-surface);
+  border-color: var(--valor-blue);
+  box-shadow: 0 8px 24px rgba(96, 193, 220, 0.22);
+}
+
 .value-circle {
-  width: 132px;
-  height: 132px;
+  width: 92px;
+  height: 92px;
   border-radius: 50%;
   background: var(--valor-blue);
   display: grid;
   place-items: center;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
   color: #ffffff;
-  box-shadow: 0 10px 24px rgba(96, 193, 220, 0.32);
+  box-shadow: 0 8px 20px rgba(96, 193, 220, 0.28);
   transition: transform 0.22s ease, background-color 0.22s ease;
 }
 
 .value-item:hover .value-circle,
 .value-item.is-active .value-circle {
-  transform: scale(1.05);
+  transform: scale(1.04);
   background: var(--valor-blue-dark);
 }
 
 .value-circle svg {
-  width: 54px;
-  height: 54px;
+  width: 40px;
+  height: 40px;
 }
 
 .value-item h3 {
@@ -1096,12 +1102,17 @@ section[id] {
     justify-self: end;
   }
 
-  .hero-poster {
+  .hero-poster,
+  .values-frame {
     padding: 1rem;
   }
 
   .hero-poster-card {
     padding: 1.5rem;
+  }
+
+  .values-card {
+    padding: 2rem 1.35rem;
   }
 
   .hero-poster-body {
