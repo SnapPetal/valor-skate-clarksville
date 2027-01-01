@@ -12,12 +12,13 @@ from urllib.parse import parse_qs
 
 PORT = int(os.environ.get("PORT", "8080"))
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
+PUBLIC_DIR = os.path.join(ROOT_DIR, "public")
 SUBMISSIONS_FILE = os.path.join(ROOT_DIR, "submissions.jsonl")
 
 
 class ValorHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, directory=ROOT_DIR, **kwargs)
+        super().__init__(*args, directory=PUBLIC_DIR, **kwargs)
 
     def do_POST(self):
         if self.path == "/api/connect":
