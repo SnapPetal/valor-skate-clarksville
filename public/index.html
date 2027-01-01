@@ -8,6 +8,21 @@
     name="description"
     content="Valor Skate &amp; Serve is a skateboarding ministry serving Clarksville, Tennessee through free beginner skate camps, skatepark meetups, and community outreach."
   />
+  <meta property="og:title" content="Valor Skate &amp; Serve — Clarksville, TN" />
+  <meta
+    property="og:description"
+    content="Serving Clarksville, Tennessee through free beginner skateboarding camps, weekly skatepark meetups, and community outreach—sharing the love freely given to us by God."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://valor-skate-clarksville.thon-becker.workers.dev/" />
+  <meta property="og:image" content="https://valor-skate-clarksville.thon-becker.workers.dev/assets/images/intro.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Valor Skate &amp; Serve — Clarksville, TN" />
+  <meta
+    name="twitter:description"
+    content="Free beginner skate camps, skatepark meetups, and community outreach launching in Clarksville, TN."
+  />
+  <meta name="twitter:image" content="https://valor-skate-clarksville.thon-becker.workers.dev/assets/images/intro.jpg" />
   <link rel="icon" type="image/png" href="/assets/images/Valor_Logo_NoSlogan.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,7 +49,7 @@
 
       <ul class="nav-group nav-group--right">
         <li><a class="nav-link" href="#clarksville">Clarksville</a></li>
-        <li><a class="nav-link" href="#join">Get Involved</a></li>
+        <li><a class="nav-link" href="#support">Support</a></li>
         <li><a class="nav-link" href="#join">Connect</a></li>
       </ul>
 
@@ -55,7 +70,8 @@
         <li><a class="nav-link" href="#what-is-valor" onclick="document.getElementById('mobile-menu').classList.remove('is-open')">What Is Valor</a></li>
         <li><a class="nav-link" href="#core-values" onclick="document.getElementById('mobile-menu').classList.remove('is-open')">Core Values</a></li>
         <li><a class="nav-link" href="#clarksville" onclick="document.getElementById('mobile-menu').classList.remove('is-open')">Clarksville Launch</a></li>
-        <li><a class="nav-link" href="#join" onclick="document.getElementById('mobile-menu').classList.remove('is-open')">Get Involved</a></li>
+        <li><a class="nav-link" href="#support" onclick="document.getElementById('mobile-menu').classList.remove('is-open')">Support</a></li>
+        <li><a class="nav-link" href="#join" onclick="document.getElementById('mobile-menu').classList.remove('is-open')">Connect</a></li>
       </ul>
     </nav>
   </header>
@@ -71,21 +87,35 @@
               Starting Fresh in Clarksville, TN
             </div>
             <img
-              src="/assets/images/intro.png"
+              src="/assets/images/intro.jpg"
               alt="We Are Valor — youth skaters and instructors smiling together at the skatepark"
+              width="1600"
+              height="1460"
             />
           </div>
 
-          <div class="hero-mission-box">
-            <span class="hero-mission-eyebrow">Clarksville, Tennessee</span>
-            <p>
-              To serve communities through outreach activities while sharing the love freely given
-              to us by God. Born at the skateparks of Central Texas—now launching a brand-new
-              chapter in Clarksville.
-            </p>
-            <div class="hero-mission-actions">
-              <a class="btn btn--yellow" href="#join">Let's Skate</a>
-              <a class="btn btn--dark" href="#what-is-valor">Our Mission</a>
+          <div class="hero-bottom-grid">
+            <div class="hero-facts-card">
+              <span class="hero-facts-kicker">Coming to Clarksville Parks</span>
+              <h2>Free Skate. Free Snacks. Real Community.</h2>
+              <ul class="hero-facts-list">
+                <li><strong>100% Free</strong> beginner skate camps &amp; meetups</li>
+                <li><strong>All Ages</strong> &amp; skill levels welcome</li>
+                <li><strong>Local Launch</strong> — first Clarksville dates announced soon</li>
+              </ul>
+            </div>
+
+            <div class="hero-mission-box">
+              <span class="hero-mission-eyebrow">Clarksville, Tennessee</span>
+              <p>
+                To serve communities through outreach activities while sharing the love freely given
+                to us by God. Born at the skateparks of Central Texas—now launching a brand-new
+                chapter in Clarksville.
+              </p>
+              <div class="hero-mission-actions">
+                <a class="btn btn--yellow" href="#join">Let's Skate</a>
+                <a class="btn btn--dark" href="#what-is-valor">Our Mission</a>
+              </div>
             </div>
           </div>
         </div>
@@ -352,9 +382,9 @@
         </div>
 
         <div class="join-grid">
-          <div>
+          <div id="support" style="scroll-margin-top: 96px;">
             <h3 style="font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 0.06em; margin-top: 0;">
-              How You Can Help Launch Valor Clarksville
+              Support &amp; Help Launch Valor Clarksville
             </h3>
             <div class="needs-list">
               <div class="need-card">
@@ -384,6 +414,15 @@
                   </p>
                 </div>
               </div>
+            </div>
+            <div style="margin-top: 1.35rem;">
+              <button
+                type="button"
+                class="btn btn--outline"
+                onclick="const sel=document.getElementById('interest');if(sel){sel.value='Gear / Snack Donor';}const n=document.getElementById('name');if(n){n.focus();n.scrollIntoView({behavior:'smooth',block:'center'});}"
+              >
+                Offer Gear or Sponsorship &rarr;
+              </button>
             </div>
           </div>
 

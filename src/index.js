@@ -18,12 +18,23 @@ export default {
         const email = (formData.get("email") || "").toString().trim();
         const interest = (formData.get("interest") || "General").toString().trim();
         const message = (formData.get("message") || "").toString().trim();
+        const createdAt = new Date().toISOString();
+
+        // Persist submission to Cloudflare D1 database
+        if (env.DB) {
+          await env.DB.prepare(
+            "INSERT INTO submissions (created_at, name, email, interest, message) VALUES (?, ?, ?, ?, ?)"
+          )
+            .bind(createdAt, name, email, interest, message)
+            .run();
+        }
 
         // Structured JSON log captured by Cloudflare Workers Observability
         console.log(
           JSON.stringify({
             event: "connect_form_submission",
-            timestamp: new Date().toISOString(),
+            timestamp: createdAt,
+            persisted: Boolean(env.DB),
             name,
             email,
             interest,
@@ -39,7 +50,8 @@ export default {
   <h4>Stoked to meet you, ${safeName}!</h4>
   <p>
     Thanks for connecting with <strong>Valor Skate &amp; Serve — Clarksville</strong>
-    (${safeInterest}). We'll reach out as soon as our next skatepark meetup and launch dates are set.
+    (${safeInterest}). We've saved your info and will reach out as soon as our next skatepark
+    meetup and launch dates are set.
   </p>
   <button
     type="button"

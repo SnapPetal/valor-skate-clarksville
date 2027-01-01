@@ -8,6 +8,13 @@
     "directory": "./public",
     "binding": "ASSETS"
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "valor-clarksville-db",
+      "database_id": "67176c6f-a5dd-41d1-bcd0-0ab08717f6b4"
+    }
+  ],
   "observability": {
     "enabled": true,
     "traces": {

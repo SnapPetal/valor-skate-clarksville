@@ -333,18 +333,72 @@ a {
   box-shadow: 0 0 0 4px rgba(252, 230, 0, 0.25);
 }
 
+.hero-bottom-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.9fr 1.15fr;
+  gap: 1.5rem;
+  align-items: stretch;
+  margin: -4.75rem 1.75rem 0;
+  z-index: 10;
+}
+
+.hero-facts-card {
+  background: var(--valor-ink);
+  color: #ffffff;
+  padding: 1.85rem 2rem;
+  border-radius: var(--radius-sm);
+  border-top: 5px solid var(--valor-yellow);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-facts-kicker {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--valor-yellow);
+  margin-bottom: 0.55rem;
+}
+
+.hero-facts-card h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.32rem;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  margin: 0 0 0.95rem;
+  color: #ffffff;
+}
+
+.hero-facts-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.hero-facts-list strong {
+  color: var(--valor-yellow);
+}
+
 .hero-mission-box {
   position: relative;
-  margin-top: -5.5rem;
-  margin-left: auto;
-  margin-right: 2.25rem;
-  max-width: 560px;
   background: var(--valor-blue);
   color: #ffffff;
   padding: 2rem 2.25rem;
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-lg);
-  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .hero-mission-eyebrow {
@@ -1012,8 +1066,12 @@ section[id] {
     justify-self: end;
   }
 
-  .hero-mission-box {
+  .hero-bottom-grid {
+    grid-template-columns: 1fr;
     margin: 1.25rem 0 0;
+  }
+
+  .hero-mission-box {
     max-width: none;
   }
 
