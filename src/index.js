@@ -11,6 +11,12 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // Redirect www.valorskate.org -> valorskate.org
+    if (url.hostname === "www.valorskate.org") {
+      url.hostname = "valorskate.org";
+      return Response.redirect(url.toString(), 301);
+    }
+
     if (request.method === "POST" && url.pathname === "/api/connect") {
       try {
         const formData = await request.formData();
