@@ -15,6 +15,16 @@
       "database_id": "67176c6f-a5dd-41d1-bcd0-0ab08717f6b4"
     }
   ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "thon.becker@gmail.com"
+    }
+  ],
+  "vars": {
+    "EMAIL_FROM": "valor@thonbecker.biz",
+    "EMAIL_TO": "thon.becker@gmail.com"
+  },
   "observability": {
     "enabled": true,
     "traces": {
