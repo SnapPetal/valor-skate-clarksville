@@ -85,8 +85,8 @@
         <li><a class="nav-link" href="#home" @click="menuOpen = false">Home</a></li>
         <li><a class="nav-link" href="#what-is-valor" @click="menuOpen = false">What Is Valor</a></li>
         <li><a class="nav-link" href="#core-values" @click="menuOpen = false">Core Values</a></li>
-        <li><a class="nav-link" href="#clarksville" @click="menuOpen = false">Clarksville Launch</a></li>
-        <li><a class="nav-link" href="#designs" @click="menuOpen = false">Deck Designs</a></li>
+        <li><a class="nav-link" href="#clarksville" @click="menuOpen = false">Clarksville</a></li>
+        <li><a class="nav-link" href="#designs" @click="menuOpen = false">Decks</a></li>
         <li><a class="nav-link" href="#support" @click="menuOpen = false">Support</a></li>
         <li><a class="nav-link" href="#join" @click="menuOpen = false">Connect</a></li>
       </ul>
@@ -342,7 +342,9 @@
           <button
             type="button"
             class="htmx-tab is-active"
+            role="tab"
             :class="{ 'is-active': activeTab === 'camps' }"
+            :aria-selected="(activeTab === 'camps').toString()"
             @click="activeTab = 'camps'"
             hx-get="/partials/pillar-camps.html"
             hx-target="#pillar-panel"
@@ -353,7 +355,9 @@
           <button
             type="button"
             class="htmx-tab"
+            role="tab"
             :class="{ 'is-active': activeTab === 'meetups' }"
+            :aria-selected="(activeTab === 'meetups').toString()"
             @click="activeTab = 'meetups'"
             hx-get="/partials/pillar-meetups.html"
             hx-target="#pillar-panel"
@@ -364,7 +368,9 @@
           <button
             type="button"
             class="htmx-tab"
+            role="tab"
             :class="{ 'is-active': activeTab === 'serve' }"
+            :aria-selected="(activeTab === 'serve').toString()"
             @click="activeTab = 'serve'"
             hx-get="/partials/pillar-serve.html"
             hx-target="#pillar-panel"
@@ -375,7 +381,9 @@
           <button
             type="button"
             class="htmx-tab"
+            role="tab"
             :class="{ 'is-active': activeTab === 'vision' }"
+            :aria-selected="(activeTab === 'vision').toString()"
             @click="activeTab = 'vision'"
             hx-get="/partials/pillar-vision.html"
             hx-target="#pillar-panel"
@@ -423,7 +431,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                View Bel-Aire Park on Google Maps &rarr;
+                View Bel-Aire Park on Google Maps&nbsp;&rarr;
               </a>
             </div>
           </div>
@@ -626,7 +634,7 @@
             </button>
             <div class="deck-meta">
               <span class="deck-verse deck-verse--new">Coming Soon</span>
-              <h3>2027 Clarksville Edition</h3>
+              <h3>Clarksville Edition</h3>
               <p>A fresh deck graphic is in the works for our 2027 launch. Join the list for the first look!</p>
             </div>
           </article>
@@ -653,41 +661,43 @@
           >
             &times;
           </button>
-          <div class="deck-modal-grid">
-            <div class="deck-modal-visual">
-              <div
-                class="deck-silhouette deck-silhouette--modal"
-                :class="{
-                  'deck-silhouette--original': activeDeck && activeDeck.variant === 'is-original',
-                  'deck-silhouette--centered': activeDeck && activeDeck.variant === 'is-centered',
-                  'deck-silhouette--fullbleed': activeDeck && activeDeck.variant === 'is-fullbleed',
-                  'deck-silhouette--cropped': activeDeck && activeDeck.variant === 'is-cropped'
-                }"
-              >
-                <span class="deck-bolts deck-bolts--top" x-show="!activeDeck?.hasBuiltInBolts" aria-hidden="true"></span>
-                <img :src="activeDeck?.img" :alt="activeDeck?.alt" />
-                <span class="deck-bolts deck-bolts--bottom" x-show="!activeDeck?.hasBuiltInBolts" aria-hidden="true"></span>
-              </div>
-            </div>
-            <div class="deck-modal-info">
-              <span class="deck-modal-year" x-text="activeDeck?.year"></span>
-              <h3 x-text="activeDeck?.title"></h3>
-              <p class="deck-modal-desc" x-text="activeDeck?.desc"></p>
-              <blockquote class="deck-modal-quote" x-text="activeDeck?.quote"></blockquote>
-              <div class="deck-modal-actions">
-                <button
-                  type="button"
-                  class="btn btn--yellow"
-                  @click="activeDeck = null; $dispatch('select-interest', 'Skater / Parent')"
+          <template x-if="activeDeck">
+            <div class="deck-modal-grid">
+              <div class="deck-modal-visual">
+                <div
+                  class="deck-silhouette deck-silhouette--modal"
+                  :class="{
+                    'deck-silhouette--original': activeDeck.variant === 'is-original',
+                    'deck-silhouette--centered': activeDeck.variant === 'is-centered',
+                    'deck-silhouette--fullbleed': activeDeck.variant === 'is-fullbleed',
+                    'deck-silhouette--cropped': activeDeck.variant === 'is-cropped'
+                  }"
                 >
-                  Get 2027 Drop Updates
-                </button>
-                <button type="button" class="btn btn--outline" @click="activeDeck = null">
-                  Close
-                </button>
+                  <span class="deck-bolts deck-bolts--top" x-show="!activeDeck.hasBuiltInBolts" aria-hidden="true"></span>
+                  <img :src="activeDeck.img" :alt="activeDeck.alt" />
+                  <span class="deck-bolts deck-bolts--bottom" x-show="!activeDeck.hasBuiltInBolts" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="deck-modal-info">
+                <span class="deck-modal-year" x-text="activeDeck.year"></span>
+                <h3 x-text="activeDeck.title"></h3>
+                <p class="deck-modal-desc" x-text="activeDeck.desc"></p>
+                <blockquote class="deck-modal-quote" x-text="activeDeck.quote"></blockquote>
+                <div class="deck-modal-actions">
+                  <button
+                    type="button"
+                    class="btn btn--yellow"
+                    @click="activeDeck = null; $dispatch('select-interest', 'Skater / Parent')"
+                  >
+                    Get 2027 Drop Updates
+                  </button>
+                  <button type="button" class="btn btn--outline" @click="activeDeck = null">
+                    Close
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
+          </template>
         </div>
       </div>
     </section>
@@ -831,8 +841,9 @@
         <li><a href="#what-is-valor">What Is Valor</a></li>
         <li><a href="#core-values">Core Values</a></li>
         <li><a href="#clarksville">Clarksville</a></li>
-        <li><a href="#designs">Deck Designs</a></li>
-        <li><a href="#join">Get Involved</a></li>
+        <li><a href="#designs">Decks</a></li>
+        <li><a href="#support">Support</a></li>
+        <li><a href="#join">Connect</a></li>
       </ul>
       <p class="footer-copy">
         &copy; <span data-current-year>2027</span> Valor Skate &amp; Serve &mdash; Valor Outreach Ministries.
