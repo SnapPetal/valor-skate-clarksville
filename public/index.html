@@ -56,6 +56,7 @@
 
       <ul class="nav-group nav-group--right">
         <li><a class="nav-link" href="#clarksville">Clarksville</a></li>
+        <li><a class="nav-link" href="#designs">Decks</a></li>
         <li><a class="nav-link" href="#support">Support</a></li>
         <li><a class="nav-link" href="#join">Connect</a></li>
       </ul>
@@ -85,6 +86,7 @@
         <li><a class="nav-link" href="#what-is-valor" @click="menuOpen = false">What Is Valor</a></li>
         <li><a class="nav-link" href="#core-values" @click="menuOpen = false">Core Values</a></li>
         <li><a class="nav-link" href="#clarksville" @click="menuOpen = false">Clarksville Launch</a></li>
+        <li><a class="nav-link" href="#designs" @click="menuOpen = false">Deck Designs</a></li>
         <li><a class="nav-link" href="#support" @click="menuOpen = false">Support</a></li>
         <li><a class="nav-link" href="#join" @click="menuOpen = false">Connect</a></li>
       </ul>
@@ -421,6 +423,267 @@
       </div>
     </section>
 
+    <!-- Skateboard Deck Designs Showcase -->
+    <section
+      id="designs"
+      class="section designs-section"
+      x-data="{
+        activeDeck: null,
+        decks: {
+          'original': {
+            year: 'Original Edition',
+            title: 'Shield & Cross',
+            verse: 'Psalm 3:3',
+            quote: '\u201CBut you, Lord, are a shield around me, my glory, the One who lifts my head high.\u201D \u2014 Psalm 3:3',
+            desc: 'Where it all began\u2014our very first deck featuring Valor\u2019s original shield-and-cross emblem and Psalm 3:3 on vibrant neon green.',
+            img: '/assets/images/decks/valor-deck-original.png',
+            alt: 'Valor original green skateboard deck featuring the original shield and cross logo and Psalm 3:3',
+            variant: 'is-original',
+            hasBuiltInBolts: true
+          },
+          '2019': {
+            year: '2019 Edition',
+            title: 'Wherever You Go',
+            verse: 'Genesis 28:15',
+            quote: '\u201CI am with you and will watch over you wherever you go...\u201D \u2014 Genesis 28:15',
+            desc: 'Our 2019 globe graphic\u2014a flaming skateboard orbiting the earth, reminding every skater that God goes with them wherever their board rolls.',
+            img: '/assets/images/decks/valor-deck-2019.png',
+            alt: 'Valor 2019 skateboard deck design featuring a flaming skateboard orbiting Earth and Genesis 28:15',
+            variant: 'is-centered',
+            hasBuiltInBolts: false
+          },
+          '2020': {
+            year: '2020 Edition',
+            title: 'Skate & Serve',
+            verse: 'John 13:14\u201315',
+            quote: '\u201CNow that I, your Lord and Teacher, have washed your feet, you also should wash one another\u2019s feet.\u201D \u2014 John 13:14',
+            desc: 'Inspired by Jesus washing His disciples\u2019 feet, our 2020 deck pairs crashing waves in Valor\u2019s signature palette with a call to humble, everyday service.',
+            img: '/assets/images/decks/valor-deck-2020.jpg',
+            alt: 'Valor 2020 skateboard deck design with waves and a Valor Skate and Serve emblem',
+            variant: 'is-fullbleed',
+            hasBuiltInBolts: false
+          },
+          '2021': {
+            year: '2021 Edition',
+            title: 'Looks at the Heart',
+            verse: '1 Samuel 16:7',
+            quote: '\u201CPeople look at the outward appearance, but the Lord looks at the heart.\u201D \u2014 1 Samuel 16:7',
+            desc: 'Bold pop-art drips in purple, sky blue, and yellow\u2014celebrating identity and worth that runs deeper than what anyone sees on the surface.',
+            img: '/assets/images/decks/valor-deck-2021.jpg',
+            alt: 'Valor 2021 skateboard deck design with dripping purple, blue, and yellow artwork and 1 Samuel 16:7',
+            variant: 'is-cropped',
+            hasBuiltInBolts: false
+          }
+        }
+      }"
+      @keydown.escape.window="activeDeck = null"
+    >
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Valor Deck Archive &amp; What&rsquo;s Next</span>
+          <h2 class="section-title">Skateboard Designs</h2>
+          <p class="section-subtitle">
+            Every Valor deck tells a story of faith, courage, and service. Check out our previous
+            board graphics from Texas&mdash;and get ready for our brand-new 2027 Clarksville edition.
+          </p>
+        </div>
+
+        <div class="decks-grid">
+          <!-- Original Psalm 3:3 Deck -->
+          <article class="deck-card">
+            <button
+              type="button"
+              class="deck-stage"
+              @click="activeDeck = decks['original']"
+              aria-label="Inspect Original Psalm 3:3 skateboard deck design"
+            >
+              <span class="deck-year-badge">Original</span>
+              <div class="deck-silhouette deck-silhouette--original">
+                <img
+                  src="/assets/images/decks/valor-deck-original.png"
+                  alt="Valor original green skateboard deck featuring the original shield and cross logo and Psalm 3:3"
+                />
+              </div>
+              <span class="deck-zoom-pill">View Full Art &rarr;</span>
+            </button>
+            <div class="deck-meta">
+              <span class="deck-verse">Psalm 3:3</span>
+              <h3>Shield &amp; Cross</h3>
+              <p>Our very first deck featuring the original Valor shield logo on neon green.</p>
+            </div>
+          </article>
+
+          <!-- 2019 Deck -->
+          <article class="deck-card">
+            <button
+              type="button"
+              class="deck-stage"
+              @click="activeDeck = decks['2019']"
+              aria-label="Inspect 2019 Wherever You Go skateboard deck design"
+            >
+              <span class="deck-year-badge">2019</span>
+              <div class="deck-silhouette deck-silhouette--centered">
+                <span class="deck-bolts deck-bolts--top" aria-hidden="true"></span>
+                <img
+                  src="/assets/images/decks/valor-deck-2019.png"
+                  alt="Valor 2019 skateboard deck design featuring a flaming skateboard orbiting Earth and Genesis 28:15"
+                />
+                <span class="deck-bolts deck-bolts--bottom" aria-hidden="true"></span>
+              </div>
+              <span class="deck-zoom-pill">View Full Art &rarr;</span>
+            </button>
+            <div class="deck-meta">
+              <span class="deck-verse">Genesis 28:15</span>
+              <h3>Wherever You Go</h3>
+              <p>Our original Central Texas graphic&mdash;a flaming board orbiting the globe.</p>
+            </div>
+          </article>
+
+          <!-- 2020 Deck -->
+          <article class="deck-card">
+            <button
+              type="button"
+              class="deck-stage"
+              @click="activeDeck = decks['2020']"
+              aria-label="Inspect 2020 Skate and Serve skateboard deck design"
+            >
+              <span class="deck-year-badge">2020</span>
+              <div class="deck-silhouette deck-silhouette--fullbleed">
+                <span class="deck-bolts deck-bolts--top" aria-hidden="true"></span>
+                <img
+                  src="/assets/images/decks/valor-deck-2020.jpg"
+                  alt="Valor 2020 skateboard deck design with crashing waves and Valor Skate and Serve emblem"
+                />
+                <span class="deck-bolts deck-bolts--bottom" aria-hidden="true"></span>
+              </div>
+              <span class="deck-zoom-pill">View Full Art &rarr;</span>
+            </button>
+            <div class="deck-meta">
+              <span class="deck-verse">John 13:14&ndash;15</span>
+              <h3>Skate &amp; Serve</h3>
+              <p>Waves and a servant-hearted centerpiece capturing the heart of Valor.</p>
+            </div>
+          </article>
+
+          <!-- 2021 Deck -->
+          <article class="deck-card">
+            <button
+              type="button"
+              class="deck-stage"
+              @click="activeDeck = decks['2021']"
+              aria-label="Inspect 2021 Looks at the Heart skateboard deck design"
+            >
+              <span class="deck-year-badge">2021</span>
+              <div class="deck-silhouette deck-silhouette--cropped">
+                <span class="deck-bolts deck-bolts--top" aria-hidden="true"></span>
+                <img
+                  src="/assets/images/decks/valor-deck-2021.jpg"
+                  alt="Valor 2021 skateboard deck design with dripping purple, blue, and yellow artwork and 1 Samuel 16:7"
+                />
+                <span class="deck-bolts deck-bolts--bottom" aria-hidden="true"></span>
+              </div>
+              <span class="deck-zoom-pill">View Full Art &rarr;</span>
+            </button>
+            <div class="deck-meta">
+              <span class="deck-verse">1 Samuel 16:7</span>
+              <h3>Looks at the Heart</h3>
+              <p>High-contrast pop-art drips in Valor&rsquo;s bold purple, blue, and yellow.</p>
+            </div>
+          </article>
+
+          <!-- 2027 Coming Soon Deck -->
+          <article class="deck-card deck-card--upcoming">
+            <button
+              type="button"
+              class="deck-stage deck-stage--upcoming"
+              @click="$dispatch('select-interest', 'Skater / Parent')"
+              aria-label="Get notified when the new 2027 Clarksville skateboard deck drops"
+            >
+              <span class="deck-year-badge deck-year-badge--new">New for 2027</span>
+              <div class="deck-silhouette deck-silhouette--mystery">
+                <span class="deck-bolts deck-bolts--top" aria-hidden="true"></span>
+                <div class="deck-mystery-inner">
+                  <span class="deck-mystery-year">2027</span>
+                  <img
+                    class="deck-mystery-logo"
+                    src="/assets/images/Valor_Logo_White.png"
+                    alt="Valor Skate and Serve"
+                  />
+                  <span class="deck-mystery-tag">Coming Soon</span>
+                  <span class="deck-mystery-city">Clarksville, TN</span>
+                </div>
+                <span class="deck-bolts deck-bolts--bottom" aria-hidden="true"></span>
+              </div>
+              <span class="deck-zoom-pill deck-zoom-pill--yellow">Notify Me &rarr;</span>
+            </button>
+            <div class="deck-meta">
+              <span class="deck-verse deck-verse--new">Coming Soon</span>
+              <h3>2027 Clarksville Edition</h3>
+              <p>A fresh deck graphic is in the works for our 2027 launch. Join the list for the first look!</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Alpine.js Lightbox Modal for Full Deck View -->
+      <div
+        class="deck-modal-backdrop"
+        x-show="activeDeck !== null"
+        x-transition.opacity.duration.180ms
+        x-cloak
+        role="dialog"
+        aria-modal="true"
+        :aria-label="activeDeck ? activeDeck.year + ' — ' + activeDeck.title : 'Deck Design Preview'"
+        @click.self="activeDeck = null"
+      >
+        <div class="deck-modal" x-show="activeDeck !== null" x-transition.scale.95.duration.180ms>
+          <button
+            type="button"
+            class="deck-modal-close"
+            @click="activeDeck = null"
+            aria-label="Close deck preview"
+          >
+            &times;
+          </button>
+          <div class="deck-modal-grid">
+            <div class="deck-modal-visual">
+              <div
+                class="deck-silhouette deck-silhouette--modal"
+                :class="{
+                  'deck-silhouette--original': activeDeck && activeDeck.variant === 'is-original',
+                  'deck-silhouette--centered': activeDeck && activeDeck.variant === 'is-centered',
+                  'deck-silhouette--fullbleed': activeDeck && activeDeck.variant === 'is-fullbleed',
+                  'deck-silhouette--cropped': activeDeck && activeDeck.variant === 'is-cropped'
+                }"
+              >
+                <span class="deck-bolts deck-bolts--top" x-show="!activeDeck?.hasBuiltInBolts" aria-hidden="true"></span>
+                <img :src="activeDeck?.img" :alt="activeDeck?.alt" />
+                <span class="deck-bolts deck-bolts--bottom" x-show="!activeDeck?.hasBuiltInBolts" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="deck-modal-info">
+              <span class="deck-modal-year" x-text="activeDeck?.year"></span>
+              <h3 x-text="activeDeck?.title"></h3>
+              <p class="deck-modal-desc" x-text="activeDeck?.desc"></p>
+              <blockquote class="deck-modal-quote" x-text="activeDeck?.quote"></blockquote>
+              <div class="deck-modal-actions">
+                <button
+                  type="button"
+                  class="btn btn--yellow"
+                  @click="activeDeck = null; $dispatch('select-interest', 'Skater / Parent')"
+                >
+                  Get 2027 Drop Updates
+                </button>
+                <button type="button" class="btn btn--outline" @click="activeDeck = null">
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Join the Launch / Connect -->
     <section id="join" class="section">
       <div class="container">
@@ -560,6 +823,7 @@
         <li><a href="#what-is-valor">What Is Valor</a></li>
         <li><a href="#core-values">Core Values</a></li>
         <li><a href="#clarksville">Clarksville</a></li>
+        <li><a href="#designs">Deck Designs</a></li>
         <li><a href="#join">Get Involved</a></li>
       </ul>
       <p class="footer-copy">
