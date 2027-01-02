@@ -875,6 +875,24 @@ section[id] {
   color: var(--valor-muted);
 }
 
+.pillar-map-link {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--valor-purple-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.18s ease;
+}
+
+.pillar-map-link:hover {
+  color: var(--valor-ink);
+}
+
 /* ---------- Skateboard Deck Designs Showcase ---------- */
 .designs-section {
   background: #ffffff;
